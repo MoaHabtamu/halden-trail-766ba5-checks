@@ -1,6 +1,6 @@
 {
   "product_id": "halden-trail-766ba5",
-  "version": "v1",
+  "version": "v2",
   "rule_coverage": {
     "R1": [
       "test_r1_r5_standard_return"
@@ -39,6 +39,11 @@
     ],
     "R12": [
       "test_r12_kit_and_503_retry"
+    ],
+    "CHG-v2": [
+      "test_r1_r5_standard_return",
+      "test_r2_late_return_credit_offer",
+      "test_r10_approval_and_duplicate_event"
     ]
   },
   "money_tests": [

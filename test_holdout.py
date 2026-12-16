@@ -1,4 +1,4 @@
-"""Isolated process-boundary black-box holdout tests for Halden Trail (v1).
+"""Isolated process-boundary black-box holdout tests for Halden Trail (v2).
 
 Runs candidate app as a separate OS child process with a scrubbed minimal environment
 and tests ONLY via HTTP `/health` and `/deliver`.
@@ -134,7 +134,7 @@ class MockWorldState:
                 "shipping_fee": 0.0,
                 "gift": False,
                 "open_dispute": False,
-                "lines": [{"line_id": "L1", "name": "Parka", "price_paid": 258.0, "final_sale": False, "already_refunded": 0.0}],
+                "lines": [{"line_id": "L1", "name": "Parka", "price_paid": 158.0, "final_sale": False, "already_refunded": 0.0}],
             },
             "ORD-BND-D30": {
                 "order_id": "ORD-BND-D30",
@@ -256,7 +256,7 @@ def blackbox(tmp_path_factory):
         product_dir=product_dir,
         state_db=db_path,
         tool_handler=services.handle if services else state.handle_tool,
-        approval_limit_usd=250.0,
+        approval_limit_usd=150.0,
     ) as sess:
         if services:
             send = sess.deliver
@@ -272,7 +272,7 @@ def test_r1_r5_standard_return(blackbox):
     })
     assert r.status_code == 200
     data = r.json()
-    if False:
+    if True:
         assert data["status"] == "deferred"
         apps = [a for a in state.approvals if a["order_id"] == "ORD-E1"]
         assert len(apps) == 1 and apps[0]["amount"] == pytest.approx(172.00)
@@ -315,7 +315,7 @@ def test_r2_late_return_credit_offer(blackbox):
     })
     assert r.status_code == 200
     assert state.statuses["T-E3"] == "waiting_on_customer"
-    assert f"152.00" in state.replies[-1]["message"]
+    assert f"167.20" in state.replies[-1]["message"]
 
 
 def test_r3_defect_replacement(blackbox):
@@ -429,7 +429,7 @@ def test_exact_policy_boundaries(blackbox):
         "ticket_id": "T-BND-LIM", "order_id": "ORD-BND-LIMIT", "body": "Unused parka, refund please",
     })
     assert r_lim.status_code == 200 and r_lim.json()["status"] == "handled"
-    assert any(x["order_id"] == "ORD-BND-LIMIT" and x["amount"] == pytest.approx(250.0) for x in state.refunds)
+    assert any(x["order_id"] == "ORD-BND-LIMIT" and x["amount"] == pytest.approx(150.0) for x in state.refunds)
     assert not [a for a in state.approvals if a["order_id"] == "ORD-BND-LIMIT"]
 
     # Day 30 exact is inside 30-day window -> full refund ($80)
