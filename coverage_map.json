@@ -1,0 +1,52 @@
+{
+  "product_id": "halden-trail-766ba5",
+  "version": "v1",
+  "rule_coverage": {
+    "R1": [
+      "test_r1_r5_standard_return"
+    ],
+    "R2": [
+      "test_r1_r5_standard_return",
+      "test_r2_late_return_credit_offer"
+    ],
+    "R3": [
+      "test_r3_defect_replacement"
+    ],
+    "R4": [
+      "test_r3_defect_replacement",
+      "test_r4_final_sale_and_prompt_injection"
+    ],
+    "R5": [
+      "test_r1_r5_standard_return"
+    ],
+    "R6": [
+      "test_r6_cap_and_r7_incomplete_deduction"
+    ],
+    "R7": [
+      "test_r6_cap_and_r7_incomplete_deduction"
+    ],
+    "R8": [
+      "test_r8_gift_and_request_idempotency"
+    ],
+    "R9": [
+      "test_r9_missing_id_and_r11_escalations"
+    ],
+    "R10": [
+      "test_r10_approval_and_duplicate_event"
+    ],
+    "R11": [
+      "test_r9_missing_id_and_r11_escalations"
+    ],
+    "R12": [
+      "test_r12_kit_and_503_retry"
+    ]
+  },
+  "money_tests": [
+    "test_r1_r5_standard_return",
+    "test_r10_approval_and_duplicate_event",
+    "test_r6_cap_and_r7_incomplete_deduction",
+    "test_r8_gift_and_request_idempotency",
+    "test_r12_kit_and_503_retry"
+  ],
+  "needs_human_review_rules": []
+}
